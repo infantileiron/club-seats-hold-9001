@@ -15,6 +15,7 @@ def parser():
         "seed": "Load the local sample data", "profile": "Print fields and operation names",
         "demo": "Run the sample catalog and query cases", "status": "Check database and active generation",
         "releases": "Inspect release and policy history",
+        "calibration": "Read back calibrated per-screening hold minutes",
     }.items():
         commands.add_parser(name, help=help_text)
     search = commands.add_parser("search", help="Run a query from JSON")

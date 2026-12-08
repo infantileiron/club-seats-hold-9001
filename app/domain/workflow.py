@@ -1,3 +1,4 @@
+from . import calibration
 from .engine import evaluate
 from .seats import bounded, effective_minute, find_screening, hold_id
 
@@ -17,7 +18,7 @@ def _allocate(payload, records, policy, context, minute):
     head = result["items"][0]
     member = next(row for row in records if row["id"] == head["id"])["member"]
     screening = find_screening(records, payload["screening"].strip())
-    hold_minutes = policy.get("hold_minutes")
+    hold_minutes = calibration.hold_for(records, screening["id"], policy.get("hold_minutes"))
     if type(hold_minutes) is not int or not 1 <= hold_minutes <= 120:
         raise ValueError("席位暂留期限须为 1–120 分钟")
     new = {"id": key, "kind": "seat", "status": "held", "reference": ref, "member": member,
@@ -42,10 +43,25 @@ def _act(command, payload, records, context, minute):
     return {"changes": [change], "response": change}
 
 
+def _calibrate(payload, records, context):
+    if context.get("role") not in {"editor", "publisher"}:
+        raise ValueError("校准仅限当班场务")
+    entries = calibration.parse(payload)
+    known = {row["id"] for row in records if row.get("kind") == "screening"}
+    result = calibration.outcome(calibration.plan(entries, known), len(entries))
+    new = calibration.document(result)
+    old = next((row for row in records
+                if row.get("id") == new["id"] and row.get("kind") == "calibration"), None)
+    # 重跑同一回放得到同一暂留单，不再产生新变更
+    return {"changes": [] if old == new else [new], "response": result}
+
+
 def apply(command, payload, records, policy, context):
     minute = effective_minute(payload, context)
     if command == "allocate_hold":
         return _allocate(payload, records, policy, context, minute)
     if command in {"claim_hold", "decline_hold"}:
         return _act(command, payload, records, context, minute)
+    if command == "calibrate_holds":
+        return _calibrate(payload, records, context)
     raise ValueError("未知候补配座操作")

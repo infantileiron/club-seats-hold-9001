@@ -11,6 +11,7 @@
 | POST | /v1/feedback | impression_id、item_id、event |
 | GET | /v1/deltas | after、ceiling、limit，游标页只含变更元数据 |
 | GET | /v1/releases | 版本、策略摘要和草稿状态 |
+| GET | /v1/calibration | 当前生效的各场暂留分钟、覆盖人数与校准上限 |
 | POST | /v1/preview | revision、可选 examples 数组 |
 | POST | /v1/ingest | 一个或多个具备 id 和单调 sequence 的 events |
 | POST | /v1/stage | policy 对象 |

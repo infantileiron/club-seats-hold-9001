@@ -9,6 +9,7 @@ PROFILE = {
         "15:10 社员申报最多两人、无障碍要求与可到场时段。",
         "15:20 系统优先使用较早候补记录，并按社员近期到场偏好平衡相近入队单。",
         "15:25 同片已看过或已锁其他场次的社员跳过本次推荐。",
+        "15:50 系统按近期回放到场分钟校准各场暂留时长，单场不超 25 分钟且平均不超 16 分钟。",
         "16:00 场务留出一个限时席位，发给候补社员本人确认。",
         "16:15 超时席位恢复，剧场交班单核验已认领人数与可分配余量。",
     ],
@@ -32,7 +33,7 @@ RECORDS = [
 POLICY = {"wait_weight": 0.6, "affinity_weight": 0.4, "hold_minutes": 12, "cooloff": 180}
 OTHER_POLICY = {**POLICY, "wait_weight": 1.0, "affinity_weight": 0.0}
 COMMANDS = {"allocate_hold": "为当前候补首位暂锁座位", "claim_hold": "由候补社员认领本人暂留座位",
-            "decline_hold": "由社员释放本人暂留座位"}
+            "decline_hold": "由社员释放本人暂留座位", "calibrate_holds": "按回放到场分钟校准各场暂留时长"}
 DEMOS = [
     ({"screening": "WT-noon", "minute": 414}, "WT-Q01"),
     ({"screening": "WT-roof", "minute": 421}, "WT-Q03"),

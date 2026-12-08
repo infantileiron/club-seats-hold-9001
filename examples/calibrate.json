@@ -1,0 +1,23 @@
+{
+  "command": "calibrate_holds",
+  "payload": {
+    "replay": [
+      {"screening": "WT-evening", "arrival": 3},
+      {"screening": "WT-evening", "arrival": 5},
+      {"screening": "WT-evening", "arrival": 7},
+      {"screening": "WT-evening", "arrival": 9},
+      {"screening": "WT-evening", "arrival": 11},
+      {"screening": "WT-evening", "arrival": 20},
+      {"screening": "WT-evening", "arrival": 21},
+      {"screening": "WT-evening", "arrival": 25},
+      {"screening": "WT-evening", "arrival": null},
+      {"screening": "WT-noon", "arrival": 3},
+      {"screening": "WT-noon", "arrival": 4},
+      {"screening": "WT-noon", "arrival": 5},
+      {"screening": "WT-noon", "arrival": 6},
+      {"screening": "WT-roof", "arrival": 2},
+      {"screening": "WT-roof", "arrival": 3}
+    ]
+  },
+  "expected_generation": 2
+}

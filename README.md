@@ -13,6 +13,8 @@ python3 -m app deltas --limit 4
 python3 -m app --actor demo-viewer --role viewer search examples/query.json
 python3 -m app --actor demo-viewer --role viewer search examples/dirty-query.json
 python3 -m app operate examples/operation.json --key sample-operation
+python3 -m app operate examples/calibrate.json --key sample-calibration
+python3 -m app calibration
 python3 -m unittest
 ```
 
@@ -24,6 +26,7 @@ python3 -m unittest
 - 15:10 社员申报最多两人、无障碍要求与可到场时段。
 - 15:20 系统优先使用较早候补记录，并按社员近期到场偏好平衡相近入队单。
 - 15:25 同片已看过或已锁其他场次的社员跳过本次推荐。
+- 15:50 系统按近期回放到场分钟校准各场暂留时长，单场不超 25 分钟且平均不超 16 分钟。
 - 16:00 场务留出一个限时席位，发给候补社员本人确认。
 - 16:15 超时席位恢复，剧场交班单核验已认领人数与可分配余量。
 

@@ -1,8 +1,9 @@
 from app import deltas, feedback, inventory, journal, observability, policies, release_checks, releases
 from app.access import Actor
 from app.db import Store
+from app.domain import calibration
 from app.domain.contracts import COMMANDS, DEMOS, OTHER_POLICY, POLICY, PROFILE, RECORDS
-from app.errors import BusinessError
+from app.errors import BusinessError, Missing
 from app.jsoncodec import integer, object_value
 import platform
 from app.mutations import operate
@@ -60,6 +61,21 @@ class CatalogService:
         actor.require("preview")
         with self.store.transaction() as db:
             return deltas.changes_page(db, after, ceiling, limit)
+
+    def calibration(self, actor):
+        actor.require("preview")
+        with self.store.transaction() as db:
+            current = releases.active(db)
+            if current is None:
+                raise Missing("Publish a catalog before reading calibration")
+            rows = releases.checked_snapshot(db, current)
+            policy = policies.get(db, current["revision"])
+            return {"generation": current["generation"],
+                    "default_hold_minutes": policy.get("hold_minutes"),
+                    "target_share": calibration.TARGET_SHARE,
+                    "limits": {"min_hold": calibration.MIN_HOLD, "max_hold": calibration.MAX_HOLD,
+                               "max_average": calibration.MAX_AVERAGE, "max_replay": calibration.MAX_REPLAY},
+                    **calibration.view([body for _, _, body in rows])}
 
     def events(self, actor, after=0):
         actor.require("audit")

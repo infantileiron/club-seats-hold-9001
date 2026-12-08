@@ -48,6 +48,8 @@ def dispatch_get(service, actor, path, query):
         return service.profile()
     if path == "/v1/releases":
         return service.info(actor)
+    if path == "/v1/calibration":
+        return service.calibration(actor)
     if path == "/v1/deltas":
         return service.deltas(actor, query_integer(query, "after", 0),
                               query_integer(query, "ceiling", optional=True), query_integer(query, "limit", 25))

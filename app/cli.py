@@ -45,6 +45,8 @@ def command_handler(args, service, actor):
         return getattr(service, command)()
     if command == "releases":
         return service.info(actor)
+    if command == "calibration":
+        return service.calibration(actor)
     if command == "deltas":
         return service.deltas(actor, args.after, args.ceiling, args.limit)
     if command == "audit":
